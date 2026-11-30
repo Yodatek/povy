@@ -547,3 +547,33 @@ Describe 'profile paths' {
         ConvertTo-PovyIdentityDir 'relative/dir' | Should -BeNullOrEmpty
     }
 }
+
+Describe 'the questions of povy init' {
+    BeforeEach {
+        $sandbox = Initialize-PovyTestRun
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $script:PovyConfigFile) | Out-Null
+    }
+    AfterEach {
+        Remove-PovySandbox $sandbox
+    }
+
+    It 'completes a config.toml written before init, without name or email, and keeps its profile_ref' {
+        [System.IO.File]::WriteAllText($script:PovyConfigFile, "profile = `"https://example.org/profile.git`"`nprofile_ref = `"v3`"`n")
+        & git config --global user.name 'Ana Git'
+        # An empty answer takes the default, as at the terminal.
+        $script:PovyTestAnswers = [System.Collections.Generic.Queue[string]]::new([string[]]@('', 'ana@example.org', ''))
+        Mock Read-Host { $script:PovyTestAnswers.Dequeue() }
+        Invoke-PovyInitPrompt
+        $lines = [System.IO.File]::ReadAllLines($script:PovyConfigFile)
+        $lines | Should -Contain 'name = "Ana Git"'
+        $lines | Should -Contain 'email = "ana@example.org"'
+        $lines | Should -Contain 'profile = "https://example.org/profile.git"'
+        $lines | Should -Contain 'profile_ref = "v3"'
+    }
+
+    It 'refuses the povy 0.1 settings of a config.toml before asking' {
+        [System.IO.File]::WriteAllText($script:PovyConfigFile, "prompt = `"starship`"`n")
+        Mock Read-Host { throw 'asked a question' }
+        { Invoke-PovyInitPrompt } | Should -Throw '*prompt: since povy 0.2*'
+    }
+}

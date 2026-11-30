@@ -24,7 +24,9 @@ curl -fsSL https://raw.githubusercontent.com/Yodatek/povy/main/bootstrap | bash
 
 The bootstrap installs Git and mise if they are missing, clones the engine into
 `~/.local/share/povy` and links the command at `~/.local/bin/povy`. On a terminal it
-then offers to configure the machine. povy needs mise 2026.11 or later.
+then offers to configure the machine, unless `~/.config/povy/config.toml` exists. To
+start on a branch or a tag of a profile, write `profile` and `profile_ref` in that file
+first, then run `povy init`, which asks for the rest. povy needs mise 2026.11 or later.
 
 To update povy, run the same command again, then `povy apply`. The
 [changelog](CHANGELOG.md) lists what each release changes, and `povy --version` tells
@@ -58,7 +60,7 @@ PowerShell engine reads the same `config.toml` and profiles, and offers `povy in
 
 | Command | What it does |
 | --- | --- |
-| `povy init` | Asks for a name, an e-mail and an optional profile URL. Writes `~/.config/povy/config.toml` and `.env` in mode 600, and opens `.env` in `$EDITOR` only if the profile needs secrets that are still empty. |
+| `povy init` | Asks for a name, an e-mail and an optional profile URL. Writes `~/.config/povy/config.toml` and `.env` in mode 600, and opens `.env` in `$EDITOR` only if the profile needs secrets that are still empty. The values of an existing `config.toml` are the defaults, and its other settings, such as `profile_ref`, stay. |
 | `povy init --config <file>` | The same without questions or editor, from an existing `config.toml`. |
 | `povy apply` | Updates the profile, lets `mise bootstrap` apply it, puts the tools on the `PATH` of shells and graphical apps, and sets the Git identity. Running it again changes nothing. |
 | `povy doctor` | Checks the real state and changes nothing, including what a shell started by an IDE sees. Exits 0 if all is well, 1 otherwise. |

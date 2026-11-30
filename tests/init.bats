@@ -217,3 +217,30 @@ SCRIPT
   povy init
   cmp "$BATS_TEST_TMPDIR/before" "$file"
 }
+
+@test "a config.toml written before init, without name or email, is completed and keeps profile_ref" {
+  local file=$HOME/.config/povy/config.toml
+  make_profile_repo "$BATS_TEST_TMPDIR/p"
+  mkdir -p "$HOME/.config/povy"
+  printf 'profile = "%s"\nprofile_ref = "main"\n' "$BATS_TEST_TMPDIR/p" >"$file"
+  git config --global user.name 'Ana Git'
+  answers '' 'ana@example.org' ''
+  stub_editor "echo EXAMPLE_API_TOKEN=abc >>\"\$1\""
+  run povy init
+  [ "$status" -eq 0 ]
+  grep -qxF 'name = "Ana Git"' "$file"
+  grep -qxF 'email = "ana@example.org"' "$file"
+  grep -qxF "profile = \"$BATS_TEST_TMPDIR/p\"" "$file"
+  grep -qxF 'profile_ref = "main"' "$file"
+  [ "$(cat "$BATS_TEST_TMPDIR/editor.log")" = "$HOME/.config/povy/.env" ]
+}
+
+@test "init refuses the povy 0.1 settings of a config.toml before asking" {
+  mkdir -p "$HOME/.config/povy"
+  printf 'prompt = "starship"\n' >"$HOME/.config/povy/config.toml"
+  answers 'Ana' 'ana@example.org' ''
+  run povy init
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"prompt: since povy 0.2"* ]] || false
+  [[ "$output" != *"Name"* ]] || false
+}
