@@ -6,6 +6,10 @@ The notable changes of each release. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-30
+
+A profile kept on a branch or a tag can now be set up from the start: write `profile` and `profile_ref` in `config.toml`, then run `povy init`, which asks for the rest.
+
 ### Fixed
 
 - `povy init` no longer stops on a `config.toml` without `name` or `email`, such as one written before the first init to set `profile_ref`: it asks for them, with the global Git identity as the default.
@@ -87,7 +91,8 @@ First release.
 - A sample profile in `_samples/profile`.
 - `povy --version`.
 
-[Unreleased]: https://github.com/Yodatek/povy/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Yodatek/povy/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Yodatek/povy/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Yodatek/povy/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Yodatek/povy/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Yodatek/povy/compare/v0.2.0...v0.3.0
