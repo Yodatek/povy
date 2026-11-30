@@ -6,6 +6,10 @@ The notable changes of each release. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `povy init` no longer stops on a `config.toml` without `name` or `email`, such as one written before the first init to set `profile_ref`: it asks for them, with the global Git identity as the default.
+
 ## [0.5.0] - 2026-11-26
 
 A context can now set variables below its directory with `env`, such as `CLAUDE_CONFIG_DIR` for a Claude Code of its own: the Contexts section of the README shows how.

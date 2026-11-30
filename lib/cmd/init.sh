@@ -18,15 +18,17 @@ init_from_config() {
 init_prompt() {
   local name="" email="" profile="" problem
   tty_available || die "no terminal available; use: povy init --config <file>"
+  # The answers of an existing config.toml are only defaults: one written by hand
+  # before the first init, to set profile_ref, may lack them. config_write checks
+  # the whole file once they are given.
   if [ -f "$POVY_CONFIG_FILE" ]; then
-    config_read "$POVY_CONFIG_FILE"
-    name=$CFG_NAME
-    email=$CFG_EMAIL
-    profile=$CFG_PROFILE
-  else
-    name=$(git config --global user.name 2>/dev/null) || name=""
-    email=$(git config --global user.email 2>/dev/null) || email=""
+    config_reject_legacy "$POVY_CONFIG_FILE"
+    name=$(toml_string "$POVY_CONFIG_FILE" name) || exit 1
+    email=$(toml_string "$POVY_CONFIG_FILE" email) || exit 1
+    profile=$(toml_string "$POVY_CONFIG_FILE" profile) || exit 1
   fi
+  [ -n "$name" ] || name=$(git config --global user.name 2>/dev/null) || name=""
+  [ -n "$email" ] || email=$(git config --global user.email 2>/dev/null) || email=""
 
   exec 3<"$(tty_path)"
   while :; do

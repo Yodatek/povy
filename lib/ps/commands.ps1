@@ -43,12 +43,19 @@ function Read-PovyAnswer([string]$Label, [string]$Default) {
 
 function Invoke-PovyInitPrompt {
     $name = ''; $email = ''; $profileUrl = ''
+    # The answers of an existing config.toml are only defaults: one written by hand
+    # before the first init, to set profile_ref, may lack them. Write-PovyConfig checks
+    # the whole file once they are given.
     if (Test-Path -LiteralPath $script:PovyConfigFile) {
-        Read-PovyConfig $script:PovyConfigFile
-        $name = $script:Cfg.Name; $email = $script:Cfg.Email; $profileUrl = $script:Cfg.Profile
-    } elseif (Get-Command git -CommandType Application -ErrorAction Ignore) {
-        $name = (Invoke-PovyGit @('config', '--global', 'user.name')).Output
-        $email = (Invoke-PovyGit @('config', '--global', 'user.email')).Output
+        $data = Read-PovyToml $script:PovyConfigFile
+        Assert-PovyNoLegacyKey $data $script:PovyConfigFile
+        $name = Get-PovyTomlString $data 'name' $script:PovyConfigFile
+        $email = Get-PovyTomlString $data 'email' $script:PovyConfigFile
+        $profileUrl = Get-PovyTomlString $data 'profile' $script:PovyConfigFile
+    }
+    if ((-not $name -or -not $email) -and (Get-Command git -CommandType Application -ErrorAction Ignore)) {
+        if (-not $name) { $name = (Invoke-PovyGit @('config', '--global', 'user.name')).Output }
+        if (-not $email) { $email = (Invoke-PovyGit @('config', '--global', 'user.email')).Output }
     }
     while ($true) {
         $answer = Read-PovyAnswer 'Name' $name
