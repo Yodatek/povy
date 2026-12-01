@@ -6,6 +6,10 @@ The notable changes of each release. The format follows
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-01
+
+On Windows, `povy init` now sets up a machine without `--config`, whether the bootstrap offers it or you run it, and `povy status` works without a directory.
+
 ### Fixed
 
 - On Windows, `povy init` with no option, which the bootstrap runs when it offers to configure the machine, and `povy status` with no directory no longer stop with "The property 'Count' cannot be found on this object".
@@ -95,7 +99,8 @@ First release.
 - A sample profile in `_samples/profile`.
 - `povy --version`.
 
-[Unreleased]: https://github.com/Yodatek/povy/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/Yodatek/povy/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/Yodatek/povy/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/Yodatek/povy/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Yodatek/povy/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Yodatek/povy/compare/v0.3.0...v0.4.0
