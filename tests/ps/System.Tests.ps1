@@ -576,4 +576,12 @@ Describe 'the questions of povy init' {
         Mock Read-Host { throw 'asked a question' }
         { Invoke-PovyInitPrompt } | Should -Throw '*prompt: since povy 0.2*'
     }
+
+    It 'reads no option when none follows init, and goes on to its questions' {
+        # Its input is not a terminal, so init stops right before the first question:
+        # what counts is that it gets that far.
+        $output = '' | & $script:Pwsh -NoProfile -File (Join-Path $script:PovyRoot 'bin/povy.ps1') init 2>&1
+        $LASTEXITCODE | Should -Be 1
+        ($output -join "`n") | Should -Match 'no terminal available; use: povy init --config'
+    }
 }

@@ -515,7 +515,9 @@ function Invoke-PovyStatus([string[]]$Arguments) {
 function Invoke-Povy([string[]]$Arguments) {
     $script:PovyExitCode = 0
     $command = if ($Arguments.Count -gt 0) { $Arguments[0] } else { 'help' }
-    $rest = if ($Arguments.Count -gt 1) { $Arguments[1..($Arguments.Count - 1)] } else { @() }
+    # @() keeps an array when nothing follows the command: without it, the command
+    # gets $null, and strict mode stops on its Count.
+    $rest = @($Arguments | Select-Object -Skip 1)
     switch -CaseSensitive ($command) {
         'init' { Invoke-PovyInit $rest }
         'apply' { Invoke-PovyApply }

@@ -106,6 +106,15 @@ Describe 'contexts below directories' {
         $lines[5] | Should -Match '^\s+\(default\)\s+every directory: Git identity test@example\.org$'
     }
 
+    It 'lists those of the current location with status and no directory' {
+        $dir = Join-Path $sandbox.Home 'work/org/product/app'
+        New-Item -ItemType Directory -Force -Path $dir | Out-Null
+        $output = @(& $script:Pwsh -NoProfile -WorkingDirectory $dir -File (Join-Path $script:PovyRoot 'bin/povy.ps1') status 2>&1)
+        $LASTEXITCODE | Should -Be 0 -Because ($output -join "`n")
+        $output[0] | Should -Match 'app, the first that sets something wins:$'
+        $output[1] | Should -Match '^\s+product\s+~/work/org/product/: profile product, Git identity product@example\.org$'
+    }
+
     It 'keeps POVY_CONTEXT on the context of the current location in a new session' {
         foreach ($dir in 'work/org/product/app', 'work/organic', 'solo') {
             New-Item -ItemType Directory -Force -Path (Join-Path $sandbox.Home $dir) | Out-Null

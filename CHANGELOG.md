@@ -6,6 +6,10 @@ The notable changes of each release. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- On Windows, `povy init` with no option, which the bootstrap runs when it offers to configure the machine, and `povy status` with no directory no longer stop with "The property 'Count' cannot be found on this object".
+
 ## [0.6.0] - 2026-11-30
 
 A profile kept on a branch or a tag can now be set up from the start: write `profile` and `profile_ref` in `config.toml`, then run `povy init`, which asks for the rest.
