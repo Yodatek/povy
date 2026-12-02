@@ -43,7 +43,7 @@ irm https://raw.githubusercontent.com/Yodatek/povy/main/bootstrap.ps1 | iex
 This bootstrap installs Git and mise with winget if they are missing, clones the engine
 into `%LOCALAPPDATA%\povy\engine` and adds the `povy` command to your user `PATH`. The
 PowerShell engine reads the same `config.toml` and profiles, and offers `povy init`,
-`apply`, `doctor`, `status` and `version`. What changes on Windows:
+`apply`, `doctor`, `status`, `banner` and `version`. What changes on Windows:
 
 - The mise shims, the profile's commands and `~/.local/bin` go on the user `PATH`,
   which every new process gets, graphical apps included, and so does mise itself when
@@ -54,7 +54,9 @@ PowerShell engine reads the same `config.toml` and profiles, and offers `povy in
   files.
 - mise writes no file on Windows, so povy writes the files that the profile lists for
   Windows, with only `secret()` and `vars` in their templates.
-- There is no banner yet.
+- The [banner](#banner) shows when an interactive PowerShell session starts. Windows
+  has no load average: the CPU gauge shows the load that Windows reports for the last
+  second.
 
 ## Commands
 
@@ -237,8 +239,9 @@ UTF-8, gets the same on a few lines. It reports only what costs nothing more to 
 tool not installed or a disk almost full; `povy doctor` makes the thorough checks.
 
 It stays quiet in a shell that is not interactive or does not write to a terminal, which
-covers scripts, SSH commands, and IDEs reading the shell environment. It also stays quiet
-in the terminals of VS Code and its forks, Zed, JetBrains IDEs, Emacs and Claude Code.
+covers scripts, SSH commands, `pwsh -File` and `-Command`, and IDEs reading the shell
+environment. It also stays quiet in the terminals of VS Code and its forks, Zed,
+JetBrains IDEs, Emacs and Claude Code.
 
 | To | Do |
 | --- | --- |
@@ -310,8 +313,8 @@ with a message on what 0.1 read:
   shims.
 - On Linux, graphical apps get the shims only in a session started by systemd.
 - fish is not supported yet.
-- Native Windows is a preview: it has no banner, and it is tested on GitHub's Windows
-  runners rather than on many machines.
+- Native Windows is a preview, tested on GitHub's Windows runners rather than on many
+  machines.
 
 ## Contributing
 

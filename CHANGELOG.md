@@ -6,6 +6,10 @@ The notable changes of each release. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The banner on Windows: interactive PowerShell sessions show it as zsh and bash do, in the same layouts, and `povy banner` shows it on demand. The CPU gauge shows the load that Windows reports for the last second.
+
 ## [0.6.1] - 2026-12-01
 
 On Windows, `povy init` now sets up a machine without `--config`, whether the bootstrap offers it or you run it, and `povy status` works without a directory.

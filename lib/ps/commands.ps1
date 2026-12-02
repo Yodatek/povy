@@ -12,6 +12,7 @@ Commands:
                            the PATH of every shell and app, set the Git identities
   doctor                   Check the real state; exits 1 if something is wrong
   status [<dir>]           Show the contexts that apply in a directory
+  banner                   Show the tools and the machine load
   version                  Show the version of povy
   help                     Show this message
 '@
@@ -522,6 +523,7 @@ function Invoke-Povy([string[]]$Arguments) {
         'init' { Invoke-PovyInit $rest }
         'apply' { Invoke-PovyApply }
         'status' { Invoke-PovyStatus $rest }
+        'banner' { Invoke-PovyBanner $rest }
         'doctor' {
             Invoke-PovyDoctor
             if ($script:DoctorFailed) { $script:PovyExitCode = 1 }
