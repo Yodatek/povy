@@ -31,14 +31,18 @@ function Test-PovyBannerQuiet {
 }
 
 # What the output can show. Colours in a terminal, or with CLICOLOR_FORCE=1, never
-# with NO_COLOR. A Windows terminal shows Unicode through PowerShell, and a redirected
-# output on Windows has it with a UTF-8 console encoding; elsewhere the locale says,
-# as in the bash engine.
+# with NO_COLOR. Unicode as the locale says, when one is set, as in the bash engine.
+# Without one, as usual on Windows, a Windows terminal shows Unicode through
+# PowerShell, and a redirected output has it with a UTF-8 console encoding.
 function Get-PovyBannerOutput {
     $terminal = -not [Console]::IsOutputRedirected
     $forced = $env:CLICOLOR_FORCE -and $env:CLICOLOR_FORCE -ne '0'
     $locale = @($env:LC_ALL, $env:LC_CTYPE, $env:LANG) | Where-Object { $_ } | Select-Object -First 1
-    $unicode = if ($IsWindows) { $terminal -or [Console]::OutputEncoding.CodePage -eq 65001 } else { "$locale" -match 'utf-?8' }
+    $unicode = if ($locale) {
+        "$locale" -match 'utf-?8'
+    } else {
+        $IsWindows -and ($terminal -or [Console]::OutputEncoding.CodePage -eq 65001)
+    }
     $columns = 0
     if ($terminal) {
         try { $columns = [Console]::WindowWidth } catch { $columns = 0 }

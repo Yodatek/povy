@@ -230,6 +230,18 @@ Describe 'the layouts of the banner' {
         (Get-PovyBannerLine (New-PovyBannerStyle $false $false 0) $metric $tool $place 'ana' 'box') -join "`n" | Should -Not -Match "`e\["
     }
 
+    It 'takes Unicode from the locale when one is set, on Windows too' {
+        $saved = $env:LC_ALL
+        try {
+            $env:LC_ALL = 'C'
+            (Get-PovyBannerOutput).Unicode | Should -BeFalse
+            $env:LC_ALL = 'en_US.UTF-8'
+            (Get-PovyBannerOutput).Unicode | Should -BeTrue
+        } finally {
+            $env:LC_ALL = $saved
+        }
+    }
+
     It 'shortens versions as the bash engine does' {
         ConvertTo-PovyShortVersion 'temurin-21.0.13+100000002.0.LTS' | Should -BeExactly '21.0.13'
         ConvertTo-PovyShortVersion 'liberica-javafx-8u492+9' | Should -BeExactly '8u492'
